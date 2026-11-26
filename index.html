@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apex property finance - mortgage comparison and real estate financing calculator.">
+  <meta name="theme-color" content="#101010">
+  <title>Apex Private Finance | Property Financing</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark site-nav sticky-top">
+    <div class="container py-2">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <span class="brand-mark">A</span><span>APEX <span class="brand-light">PRIVATE FINANCE</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#calculator">Calculator</a></li>
+          <li class="nav-item"><a class="nav-link" href="#comparison">Lender comparison</a></li>
+          <li class="nav-item"><a class="nav-link" href="#details">Financing details</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Enquiry</a></li>
+        </ul>
+        <a href="#calculator" class="btn btn-gold ms-lg-3 mt-3 mt-lg-0">Explore financing</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <p class="eyebrow"><span class="gold-dot"></span> PROPERTY FINANCE, REFINED</p>
+          <h1>Make your next<br><span class="gold-text">property move</span><br>with confidence.</h1>
+          <p class="hero-copy">Model your financing, compare illustrative lender scenarios and understand the full cost of a property purchase — all in one place.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a class="btn btn-gold btn-lg" href="#calculator">Calculate my financing</a>
+            <a class="btn btn-outline-light btn-lg" href="#comparison">Compare lenders</a>
+          </div>
+          <p class="hero-footnote">Planning tool only · No live lender rates or credit decision</p>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <span class="eyebrow mb-0">FINANCING SNAPSHOT</span><span class="status-pill">LIVE CALCULATION</span>
+            </div>
+            <div class="snapshot-label">Illustrative monthly payment</div>
+            <div class="snapshot-number" id="heroMonthly">$—</div>
+            <div class="gold-rule"></div>
+            <div class="snapshot-row"><span>Selected lender</span><strong id="heroBank">Apex Select</strong></div>
+            <div class="snapshot-row"><span>Loan-to-value</span><strong id="heroLtv">—</strong></div>
+            <div class="snapshot-row"><span>Loan amount</span><strong id="heroLoan">$—</strong></div>
+            <p class="tiny-note mb-0">Updates automatically as you change the financing assumptions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-space" id="calculator">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">01 / FINANCING WORKSPACE</p>
+          <h2>Property finance <span class="gold-text">calculator</span></h2>
+          <p>Set your property budget, choose a lender scenario and include the recurring costs that shape your monthly commitment.</p>
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <div class="col-xl-7">
+            <div class="panel">
+              <div class="panel-heading"><div><span class="panel-kicker">PROPERTY & PURCHASE</span><h3>Purchase assumptions</h3></div><span class="panel-index">A</span></div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="currency">Currency</label>
+                  <select class="form-select" id="currency">
+                    <option value="USD" selected>USD — US Dollar</option>
+                    <option value="EUR">EUR — Euro</option>
+                    <option value="GBP">GBP — Pound Sterling</option>
+                    <option value="CHF">CHF — Swiss Franc</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="propertyType">Property type</label>
+                  <select class="form-select" id="propertyType">
+                    <option>Single-family home</option><option>Condominium / apartment</option>
+                    <option>Multi-family (2–4 units)</option><option>Townhouse</option>
+                    <option>New construction</option><option>Commercial property</option><option>Land</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="purchasePrice">Purchase price</label>
+                  <div class="input-group"><span class="input-group-text currency-symbol">$</span><input class="form-control" type="number" id="purchasePrice" min="0" step="1000" value="450000"></div>
+                  <input class="form-range mt-2" type="range" id="purchasePriceRange" min="50000" max="2000000" step="5000" value="450000">
+                  <div class="range-hints"><span>50k</span><span>2m</span></div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="marketValue">Estimated market value</label>
+                  <div class="input-group"><span class="input-group-text currency-symbol">$</span><input class="form-control" type="number" id="marketValue" min="0" step="1000" value="450000"></div>
+                  <div class="form-hint">Used for an indicative LTV calculation.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="downPayment">Down payment</label>
+                  <div class="input-group"><span class="input-group-text currency-symbol">$</span><input class="form-control" type="number" id="downPayment" min="0" step="500" value="90000"></div>
+                  <input class="form-range mt-2" type="range" id="downPaymentRange" min="0" max="100" step="1" value="20">
+                  <div class="range-hints"><span>0%</span><span id="downPercent">20% of price</span><span>100%</span></div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="occupancy">Occupancy</label>
+                  <select class="form-select" id="occupancy">
+                    <option value="primary">Primary residence</option><option value="second">Second home</option><option value="investment">Investment / rental</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="panel-divider"></div>
+              <div class="panel-heading"><div><span class="panel-kicker">LENDER & LOAN STRUCTURE</span><h3>Choose a financing scenario</h3></div><span class="panel-index">B</span></div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="bank">Bank / lender profile</label>
+                  <select class="form-select" id="bank">
+                    <option value="apex">Apex Select (sample)</option>
+                    <option value="northstar">Northstar Bank (sample)</option>
+                    <option value="heritage">Heritage Mortgage (sample)</option>
+                    <option value="summit">Summit Lending (sample)</option>
+                    <option value="custom">Custom rate / own quote</option>
+                  </select>
+                  <div class="form-hint">Sample profiles only — not actual bank offers.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="loanType">Loan program</label>
+                  <select class="form-select" id="loanType">
+                    <option value="conventional">Conventional</option><option value="fha">FHA-style example</option>
+                    <option value="va">VA-style example</option><option value="jumbo">Jumbo</option>
+                    <option value="investment">Investment / DSCR example</option><option value="custom">Custom loan</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="interestRate">Annual interest rate (%)</label>
+                  <input class="form-control" type="number" id="interestRate" min="0" max="30" step="0.001" value="6.25">
+                  <div class="form-hint" id="rateHint">Illustrative rate. Change it to match a quote.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="loanTerm">Loan term</label>
+                  <select class="form-select" id="loanTerm">
+                    <option value="30">30 years</option><option value="25">25 years</option>
+                    <option value="20">20 years</option><option value="15">15 years</option>
+                    <option value="10">10 years</option><option value="5">5 years</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="rateType">Interest structure</label>
+                  <select class="form-select" id="rateType"><option>Fixed rate</option><option>Adjustable rate</option><option>Interest-only (illustration)</option></select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="creditScore">Estimated credit profile</label>
+                  <select class="form-select" id="creditScore">
+                    <option>Excellent (740+)</option><option>Good (700–739)</option><option>Fair (640–699)</option><option>Below 640</option><option>Not provided</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="panel-divider"></div>
+              <div class="panel-heading"><div><span class="panel-kicker">MONTHLY PROPERTY COSTS</span><h3>Beyond principal & interest</h3></div><span class="panel-index">C</span></div>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="propertyTax">Annual property tax</label><div class="input-group"><span class="input-group-text currency-symbol">$</span><input class="form-control" type="number" id="propertyTax" min="0" value="5400"></div></div>
+                <div class="col-md-6"><label class="form-label" for="insurance">Annual home insurance</label><div class="input-group"><span class="input-group-text currency-symbol">$</span><input class="form-control" type="number" id="insurance" min="0" value="1800"></div></div>
+                <div class="col-md-6"><label class="form-label" for="hoa">Monthly HOA / service charges</label><div class="input-group"><span class="input-group-text currency-symbol">$</span><input class="form-control" type="number" id="hoa" min="0" value="150"></div></div>
+                <div class="col-md-6"><label class="form-label" for="pmi">Monthly mortgage insurance</label><div class="input-group"><span class="input-group-text currency-symbol">$</span><input class="form-control" type="number" id="pmi" min="0" value="125"></div><div class="form-hint">Enter an estimate if applicable.</div></div>
+              </div>
+
+              <div class="panel-divider"></div>
+              <div class="panel-heading"><div><span class="panel-kicker">CLOSING & AFFORDABILITY</span><h3>Cash required and budget</h3></div><span class="panel-index">D</span></div>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="closingPercent">Closing costs (%)</label><input class="form-control" type="number" id="closingPercent" min="0" max="20" step=".1" value="3"></div>
+                <div class="col-md-6"><label class="form-label" for="points">Discount points (%)</label><input class="form-control" type="number" id="points" min="0" max="10" step=".125" value="0"></div>
+                <div class="col-md-6"><label class="form-label" for="extraPayment">Extra monthly principal</label><div class="input-group"><span class="input-group-text currency-symbol">$</span><input class="form-control" type="number" id="extraPayment" min="0" value="0"></div></div>
+                <div class="col-md-6"><label class="form-label" for="monthlyIncome">Gross household income / month</label><div class="input-group"><span class="input-group-text currency-symbol">$</span><input class="form-control" type="number" id="monthlyIncome" min="0" value="12000"></div></div>
+                <div class="col-md-6"><label class="form-label" for="monthlyDebt">Other monthly debt payments</label><div class="input-group"><span class="input-group-text currency-symbol">$</span><input class="form-control" type="number" id="monthlyDebt" min="0" value="600"></div></div>
+                <div class="col-md-6"><label class="form-label" for="startDate">First payment date (estimate)</label><input class="form-control" type="date" id="startDate"></div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mt-4">
+                <button class="btn btn-gold" type="button" id="resetButton">Reset assumptions</button>
+                <button class="btn btn-outline-gold" type="button" id="printButton">Print / save PDF</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-5" id="results">
+            <div class="results-panel">
+              <p class="panel-kicker">YOUR ESTIMATED FINANCING</p>
+              <div class="result-caption">Estimated total monthly housing cost</div>
+              <div class="result-total" id="totalMonthly">$—</div>
+              <div class="result-sub">Including principal, interest, tax, insurance, HOA and mortgage insurance</div>
+              <div class="result-breakdown">
+                <div><span>Principal & interest</span><strong id="monthlyPI">$—</strong></div>
+                <div><span>Property tax</span><strong id="monthlyTax">$—</strong></div>
+                <div><span>Home insurance</span><strong id="monthlyInsurance">$—</strong></div>
+                <div><span>HOA / service charges</span><strong id="monthlyHoa">$—</strong></div>
+                <div><span>Mortgage insurance</span><strong id="monthlyPmi">$—</strong></div>
+              </div>
+              <div class="result-highlight">
+                <div><span>Loan amount</span><strong id="loanAmount">$—</strong></div>
+                <div><span>Loan-to-value (LTV)</span><strong id="ltv">—</strong></div>
+                <div><span>Cash to close (estimate)</span><strong id="cashToClose">$—</strong></div>
+                <div><span>Debt-to-income (DTI)*</span><strong id="dti">—</strong></div>
+              </div>
+              <div class="result-breakdown">
+                <div><span>Total interest over term</span><strong id="totalInterest">$—</strong></div>
+                <div><span>Total scheduled loan payments</span><strong id="totalPayments">$—</strong></div>
+                <div><span>Estimated payoff with extra payment</span><strong id="payoffTime">—</strong></div>
+              </div>
+              <p class="tiny-note mt-3">*Indicative DTI includes this estimated housing cost plus the other debt amount you entered. It is not a lender underwriting result.</p>
+              <div class="alert alert-dark mt-3 mb-0 small" id="affordabilityMessage">Enter your details to review the affordability indicator.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space section-dark" id="comparison">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">02 / LENDER SCENARIOS</p>
+          <h2>Compare <span class="gold-text">financing profiles</span></h2>
+          <p>These fictional profiles demonstrate how different rates affect the same loan amount. Replace them with verified offers before making a decision.</p>
+        </div>
+        <div class="table-responsive comparison-wrap">
+          <table class="table comparison-table align-middle mb-0">
+            <thead><tr><th>Lender profile</th><th>Example rate</th><th>Loan term</th><th>Indicative monthly P&amp;I</th><th></th></tr></thead>
+            <tbody id="comparisonBody"></tbody>
+          </table>
+        </div>
+        <p class="tiny-note mt-3">No lender is affiliated with this demonstration. Names and rates are illustrative placeholders, not real bank products, advertised rates or offers.</p>
+      </div>
+    </section>
+
+    <section class="section-space" id="details">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">03 / LOAN OVERVIEW</p>
+          <h2>Understand the <span class="gold-text">numbers</span></h2>
+          <p>A simplified amortization preview helps show how scheduled payments reduce the loan balance over time.</p>
+        </div>
+        <div class="panel">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <div><span class="panel-kicker">PAYMENT PROJECTION</span><h3 class="mb-0">Amortization schedule</h3></div>
+            <label class="d-flex align-items-center gap-2 small" for="scheduleYears">Show first
+              <select class="form-select form-select-sm w-auto" id="scheduleYears"><option value="1">1 year</option><option value="3">3 years</option><option value="5" selected>5 years</option><option value="10">10 years</option></select>
+            </label>
+          </div>
+          <div class="table-responsive">
+            <table class="table schedule-table">
+              <thead><tr><th>Payment</th><th>Starting balance</th><th>Principal</th><th>Interest</th><th>Ending balance</th></tr></thead>
+              <tbody id="scheduleBody"></tbody>
+            </table>
+          </div>
+          <p class="form-hint mb-0">Illustrative monthly amortization. Excludes fees, escrow adjustments, rate resets and lender-specific rules.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space contact-section" id="contact">
+      <div class="container">
+        <div class="section-intro text-center mx-auto">
+          <p class="eyebrow">04 / NEXT STEP</p>
+          <h2>Start a <span class="gold-text">financing conversation</span></h2>
+          <p>This sample enquiry form demonstrates the front-end flow. Connect a secure server or CRM before collecting real customer information.</p>
+        </div>
+        <div class="contact-card">
+          <form id="enquiryForm">
+            <div class="row g-3">
+              <div class="col-md-6"><label for="customerName" class="form-label">Full name</label><input class="form-control" id="customerName" name="name" autocomplete="name" required></div>
+              <div class="col-md-6"><label for="customerEmail" class="form-label">Email address</label><input class="form-control" id="customerEmail" name="email" type="email" autocomplete="email" required></div>
+              <div class="col-md-6"><label for="customerPhone" class="form-label">Phone (optional)</label><input class="form-control" id="customerPhone" name="phone" type="tel" autocomplete="tel"></div>
+              <div class="col-md-6"><label for="enquiryGoal" class="form-label">Financing goal</label><select class="form-select" id="enquiryGoal" name="goal"><option>Purchase a home</option><option>Refinance</option><option>Investment property</option><option>Construction finance</option><option>Other</option></select></div>
+              <div class="col-12"><label for="message" class="form-label">Message (optional)</label><textarea class="form-control" id="message" name="message" rows="3" placeholder="Tell us what you are looking to finance..."></textarea></div>
+              <div class="col-12 form-check ms-2"><input class="form-check-input" type="checkbox" id="consent" required><label class="form-check-label small text-secondary" for="consent">I understand this is a demonstration form and agree to the stated demo handling of my information.</label></div>
+              <div class="col-12"><button class="btn btn-gold" type="submit">Submit demo enquiry</button></div>
+            </div>
+            <div class="alert alert-success mt-3 d-none" id="formSuccess" role="status">Demo submission successful. No information has been transmitted or stored.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
+      <div><strong>APEX <span class="gold-text">PRIVATE FINANCE</span></strong><p class="tiny-note mt-2 mb-0">Property finance planning interface.</p></div>
+      <div class="footer-links"><a href="#calculator">Calculator</a><a href="#comparison">Lenders</a><a href="#contact">Contact</a></div>
+      <p class="tiny-note mb-0">© <span id="year"></span> Apex Private Finance. Demo project.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
